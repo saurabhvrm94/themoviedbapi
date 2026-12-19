@@ -22,3 +22,6 @@ local.properties
 build
 .gradle
 !/gradle/wrapper/gradle-wrapper.jar
+
+# local TMDB token for the demo
+demo/.env

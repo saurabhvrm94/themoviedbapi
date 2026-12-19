@@ -47,10 +47,47 @@ dependencies {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
     withJavadocJar()
     withSourcesJar()
+}
+
+tasks.withType<JavaCompile> {
+    options.release = 17
+}
+
+// Local demo programs (demo/*.java) that call the real TMDB API using this library.
+// Registered as a source set so IDEs can resolve and run them; not part of the published jar.
+sourceSets {
+    create("demo") {
+        java.srcDir("demo")
+        compileClasspath += sourceSets.main.get().output + configurations.runtimeClasspath.get()
+        runtimeClasspath += sourceSets.main.get().output + configurations.runtimeClasspath.get()
+    }
+}
+
+// Run the demo from a terminal: ./gradlew runDemo
+// TMDB_TOKEN comes from the environment, or else from demo/.env (KEY=value lines, git-ignored).
+tasks.register<JavaExec>("runDemo") {
+    group = "application"
+    description = "Runs demo TryTmdb against the real TMDB API."
+    classpath = sourceSets["demo"].runtimeClasspath
+    mainClass = "uk.co.conoregan.themoviedbapi.demo.TryTmdb"
+
+    val envFile = file("demo/.env")
+    doFirst {
+        if (System.getenv("TMDB_TOKEN").isNullOrBlank() && envFile.exists()) {
+            envFile.readLines()
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains("=") }
+                .forEach { line -> environment(line.substringBefore("=").trim(), line.substringAfter("=").trim()) }
+        }
+    }
+}
+
+tasks.named("checkstyleDemo") {
+    enabled = false
 }
 
 tasks.test {

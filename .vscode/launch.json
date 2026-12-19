@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "TryTmdb (real TMDB API)",
+            "request": "launch",
+            "mainClass": "uk.co.conoregan.themoviedbapi.demo.TryTmdb",
+            "projectName": "themoviedbapi",
+            "modulePaths": [],
+            "classPaths": [
+                "$Auto",
+                "${workspaceFolder}/bin/main",
+                "${workspaceFolder}/bin/demo"
+            ],
+            "envFile": "${workspaceFolder}/demo/.env"
+        }
+    ]
+}

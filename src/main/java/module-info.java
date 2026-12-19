@@ -4,7 +4,7 @@ module uk.co.conoregan.themoviedbapi {
     requires org.apache.commons.lang3;
     requires com.fasterxml.jackson.annotation;
     requires com.fasterxml.jackson.core;
-    requires com.fasterxml.jackson.databind;
+    requires transitive com.fasterxml.jackson.databind;
     requires java.net.http;
     requires jdk.crypto.cryptoki;
 
